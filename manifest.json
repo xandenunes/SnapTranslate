@@ -6,7 +6,7 @@
   "default_locale": "en",
   "browser_specific_settings": {
     "gecko": {
-      "id": "{c8a4f2d1-7b3e-4a9c-9f21-5d8e6b4a1029}",
+      "id": "{810488f2-e866-4e0d-823b-60438b034e5c}",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
         "required": ["none"]
