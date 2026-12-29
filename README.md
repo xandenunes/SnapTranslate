@@ -98,7 +98,6 @@ npm run build:prod
 snaptranslate/
 ├── _locales/                  # Dicionários i18n (en, pt_BR)
 ├── assets/                    # Ícone SVG da extensão
-├── docs/superpowers/          # Documento de design e plano de implementação
 ├── src/
 │   ├── background/            # Event page MV3 (comandos, menus, captura e orquestração)
 │   ├── content/               # Cropper, card flutuante (Shadow DOM) e overlay
@@ -129,9 +128,3 @@ npm run build:prod
 ```
 
 O conteúdo da pasta `dist/` (com `manifest.json` na raiz do `.zip`) corresponde ao pacote da extensão.
-
----
-
-<p align="center">
-  Documentação de design: <a href="docs/superpowers/specs/2026-12-21-snaptranslate-design.md">2026-12-21-snaptranslate-design.md</a>
-</p>
