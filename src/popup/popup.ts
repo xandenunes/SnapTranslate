@@ -110,7 +110,7 @@ async function init(): Promise<void> {
     return;
   }
 
-  if (brandTitle) brandTitle.textContent = t('extName', undefined, 'SnapTranslate');
+  if (brandTitle) brandTitle.textContent = t('extName', undefined, 'FrameRead');
   if (srcLangLabel) srcLangLabel.textContent = t('popupSourceLang', undefined, 'Source language');
   if (dstLangLabel) dstLangLabel.textContent = t('popupTargetLang', undefined, 'Target language');
   const swapLabel = t('popupSwapLangs', undefined, 'Swap languages');

@@ -1,4 +1,4 @@
-# SnapTranslate — Documento de Design
+# FrameRead — Documento de Design
 
 **Data:** 2026-12-21  
 **Plataforma:** Extensão do Firefox (WebExtension) compatível com Zen Browser  
@@ -8,12 +8,12 @@
 
 ## 1. Visão Geral e Intenção
 
-**SnapTranslate** é uma extensão do Firefox compatível com o **Zen Browser** que permite capturar rapidamente um trecho da tela (ou a aba visível inteira), reconhecer o texto presente na imagem via OCR e exibir a tradução para o idioma selecionado — **tudo 100% dentro do navegador, sem chaves de API e sem servidor próprio**.
+**FrameRead** é uma extensão do Firefox compatível com o **Zen Browser** que permite capturar rapidamente um trecho da tela (ou a aba visível inteira), reconhecer o texto presente na imagem via OCR e exibir a tradução para o idioma selecionado — **tudo 100% dentro do navegador, sem chaves de API e sem servidor próprio**.
 
 ### Por que este projeto existe
 Ao ler **PDFs, livros digitais, artigos científicos, documentações técnicas** (e também imagens ou quadrinhos/mangás em outros idiomas), o usuário frequentemente encontra trechos que não são selecionáveis como texto (imagens, diagramas, páginas escaneadas, *canvas* ou texto estilizado). Copiar e colar em um tradutor externo quebra o foco da leitura.
 
-O SnapTranslate resolve isso permitindo recortar exatamente o trecho desejado com um gesto rápido e ver a tradução de forma discreta, com acesso imediato ao texto original para apoiar o **aprendizado do idioma** e a **compreensão precisa do contexto**.
+O FrameRead resolve isso permitindo recortar exatamente o trecho desejado com um gesto rápido e ver a tradução de forma discreta, com acesso imediato ao texto original para apoiar o **aprendizado do idioma** e a **compreensão precisa do contexto**.
 
 ---
 
@@ -68,14 +68,14 @@ O SnapTranslate resolve isso permitindo recortar exatamente o trecho desejado co
 | **B — BYOK / APIs em nuvem** | Extensão leve que envia o recorte para Gemini, OpenAI, DeepL ou Google Cloud usando a chave do próprio usuário. | Excelente precisão em mangá/texto vertical e pacote muito leve. | Exige internet, configuração de chave de API e envia imagens para terceiros. | Descartada |
 | **C — Backend próprio** | API intermediária que executa OCR especializado (ex.: MangaOCR/PaddleOCR) e tradução no servidor. | Experiência "instalou e usou" com alta precisão. | Custo contínuo, manutenção de servidor e maior complexidade de infraestrutura. | Descartada |
 
-**Justificativa da escolha:** o usuário definiu como requisito central que o **SnapTranslate funcione 100% no navegador**, priorizando privacidade, independência de serviços externos e simplicidade de uso sem chaves de API — mesmo que a imagem recortada seja visualmente degradada no pré-processamento para favorecer a leitura do texto.
+**Justificativa da escolha:** o usuário definiu como requisito central que o **FrameRead funcione 100% no navegador**, priorizando privacidade, independência de serviços externos e simplicidade de uso sem chaves de API — mesmo que a imagem recortada seja visualmente degradada no pré-processamento para favorecer a leitura do texto.
 
 ---
 
 ## 5. Identidade Visual e Design System
 
 ### 5.1 Marca e Tom
-- **Nome:** **SnapTranslate**
+- **Nome:** **FrameRead**
 - **Personalidade:** neutra, limpa, produtiva e confiável — adequada para leitura de livros, PDFs, artigos e documentações, sem estética temática de nicho.
 - **Referência visual:** paleta **branco e azul** inspirada na familiaridade do Google Translate, com versão escura natural para harmonizar com o Zen Browser.
 
@@ -127,7 +127,7 @@ O tema acompanha automaticamente `prefers-color-scheme`, com opção de escolha 
    - Tecla `Esc` fecha o card imediatamente.
 
 3. **Popup da barra de ferramentas:**
-   - Cabeçalho com logo **SnapTranslate** (ícone minimalista azul/branco: moldura de captura + símbolo de texto/tradução).
+   - Cabeçalho com logo **FrameRead** (ícone minimalista azul/branco: moldura de captura + símbolo de texto/tradução).
    - Seletor rápido: `Idioma de origem` → `Idioma de destino` (com botão de inversão `⇄`).
    - Botão primário azul: **Recortar área** (padrão).
    - Botão secundário contornado: **Traduzir tela inteira**.
@@ -207,7 +207,7 @@ flowchart LR
 ### 6.3 Estrutura de Pastas Proposta
 
 ```text
-snaptranslate/
+FrameRead/
 ├── manifest.json
 ├── package.json
 ├── tsconfig.json
@@ -252,14 +252,14 @@ snaptranslate/
 └── docs/
     └── superpowers/
         └── specs/
-            └── 2026-12-21-snaptranslate-design.md
+            └── 2026-12-21-FrameRead-design.md
 ```
 
 ### 6.4 Permissões do `manifest.json` (princípio do menor privilégio)
 - `activeTab` — acesso à aba ativa apenas quando o usuário aciona a extensão.
 - `scripting` — injetar o overlay de recorte/tradução sob demanda.
 - `storage` — salvar preferências de idiomas, tema e pré-processamento.
-- `contextMenus` — opção *"SnapTranslate: Recortar e traduzir"* no menu de contexto.
+- `contextMenus` — opção *"FrameRead: Recortar e traduzir"* no menu de contexto.
 - `clipboardWrite` — copiar texto traduzido/original ao clicar no botão de cópia.
 - `unlimitedStorage` — opcional/recomendado para armazenar modelos de OCR e tradução em `IndexedDB` sem risco de descarte inesperado pelo navegador.
 
@@ -312,4 +312,4 @@ snaptranslate/
 - Estratégia detalhada de empacotamento dos binários WASM do `Tesseract.js` e `Transformers.js` para obedecer à política da loja AMO (nenhum código remoto executável fora de dados de modelo).
 - Valores finos dos limiares de pré-processamento (binarização Otsu/adaptativa vs. aumento simples de contraste) — ideal validar com amostras reais de PDFs, prints de código/docs e páginas de livro.
 - Definição da lista exata de pares `Opus-MT` suportados inicialmente na tela de gerenciamento de modelos.
-- Estrutura final do ícone SVG do SnapTranslate seguindo a paleta `#1A73E8` / `#FFFFFF`.
+- Estrutura final do ícone SVG do FrameRead seguindo a paleta `#1A73E8` / `#FFFFFF`.

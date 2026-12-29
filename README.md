@@ -1,6 +1,6 @@
 <div align="center">
-  <img src="assets/icon.svg" alt="SnapTranslate Logo" width="80" height="80" />
-  <h1>SnapTranslate</h1>
+  <img src="assets/icon.svg" alt="FrameRead Logo" width="80" height="80" />
+  <h1>FrameRead</h1>
   <p>
     <strong>Recorte e traduza textos de imagens, PDFs, livros e documentações — 100% local no navegador.</strong>
   </p>
@@ -13,7 +13,7 @@
 
 ## Sobre o projeto
 
-O **SnapTranslate** nasceu com um objetivo simples: ser **o menos invasivo possível** e oferecer uma **tradução fácil e rápida de pequenos textos** enquanto você lê PDFs, livros digitais, artigos, documentações técnicas ou imagens em outro idioma.
+O **FrameRead** nasceu com um objetivo simples: ser **o menos invasivo possível** e oferecer uma **tradução fácil e rápida de pequenos textos** enquanto você lê PDFs, livros digitais, artigos, documentações técnicas ou imagens em outro idioma.
 
 Em vez de alterar a página inteira ou obrigar você a copiar e colar trechos em outro site, basta recortar exatamente o que quer entender (`Alt + Shift + S`). Um card discreto aparece perto do trecho com a tradução, botão para alternar entre **Traduzido | Original** e cópia com um clique — fechando imediatamente com `Esc`.
 
@@ -28,7 +28,7 @@ Por rodar **100% localmente no navegador**, o primeiro uso após abrir o navegad
   - **Tela inteira visível** como opção secundária.
 - **Pré-processamento focado em leitura:** escala de cinza, normalização de contraste, **inversão automática para modo escuro** (texto claro em fundo escuro), *upscale* de trechos pequenos e modo **Alto Contraste (Otsu)**.
 - **Tradução com pivô via inglês:** usa modelos diretos `Opus-MT` quando disponíveis (ex.: `Xenova/opus-mt-en-ROMANCE` para `EN → PT`) e pivoteia via inglês para pares distantes (ex.: `JA/KO/ZH → EN → PT`).
-- **Viewer dedicado para PDFs e páginas restritas:** quando o navegador bloqueia injeção direta (como `pdf.js` ou páginas internas), abre o `SnapTranslate Viewer` com zoom, recorte rápido e suporte a imagens locais.
+- **Viewer dedicado para PDFs e páginas restritas:** quando o navegador bloqueia injeção direta (como `pdf.js` ou páginas internas), abre o `FrameRead Viewer` com zoom, recorte rápido e suporte a imagens locais.
 - **Interface limpa e isolada (Shadow DOM):** paleta branco e azul inspirada na familiaridade visual de tradutores modernos, com **tema escuro** automático/manual e alternância rápida entre **Traduzido | Original**.
 - **Internacionalização (i18n):** interface em **Português (`pt_BR`)** e **Inglês (`en`)**.
 - **Gestão de memória:** modelos são carregados sob demanda e descarregados automaticamente após 5 minutos de inatividade.
@@ -61,7 +61,7 @@ Por rodar **100% localmente no navegador**, o primeiro uso após abrir o navegad
 2. Abra `about:debugging#/runtime/this-firefox` no Firefox ou Zen Browser.
 3. Clique em **Carregar extensão temporária...** (*Load Temporary Add-on...*).
 4. Selecione o arquivo `dist/manifest.json`.
-5. Use o atalho **`Alt + Shift + S`**, o ícone da barra ou o botão direito (**SnapTranslate: Recortar e traduzir**).
+5. Use o atalho **`Alt + Shift + S`**, o ícone da barra ou o botão direito (**FrameRead: Recortar e traduzir**).
 
 > **Dica para PDFs locais (`file://`):** habilite o acesso a URLs de arquivo nas configurações da extensão em `about:addons`.
 
@@ -95,7 +95,7 @@ npm run build:prod
 ## Estrutura do Projeto
 
 ```text
-snaptranslate/
+frameread/
 ├── _locales/                  # Dicionários i18n (en, pt_BR)
 ├── assets/                    # Ícone SVG da extensão
 ├── src/

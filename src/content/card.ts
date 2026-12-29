@@ -290,7 +290,7 @@ function errorLabel(code: PipelineErrorCode, fallbackMessage?: string): string {
       return t(
         'errRestrictedPage',
         undefined,
-        'This page blocks direct overlay injection. Opening SnapTranslate Viewer.',
+        'This page blocks direct overlay injection. Opening FrameRead Viewer.',
       );
     default:
       return fallbackMessage &&
@@ -343,7 +343,7 @@ export class TranslationCard {
     this.card = document.createElement('div');
     this.card.className = 'st-card';
     this.card.setAttribute('role', 'dialog');
-    this.card.setAttribute('aria-label', t('extName', undefined, 'SnapTranslate'));
+    this.card.setAttribute('aria-label', t('extName', undefined, 'FrameRead'));
 
     this.headerEl = document.createElement('div');
     this.headerEl.className = 'st-card-header';
@@ -353,7 +353,7 @@ export class TranslationCard {
 
     this.badgeEl = document.createElement('span');
     this.badgeEl.className = 'st-card-badge';
-    this.badgeEl.textContent = 'SNAP';
+    this.badgeEl.textContent = 'FRAME';
 
     this.tabsEl = document.createElement('div');
     this.tabsEl.className = 'st-card-tabs';

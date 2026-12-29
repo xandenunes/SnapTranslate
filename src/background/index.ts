@@ -7,7 +7,7 @@ import type { CropRect, PipelineMessage, PreprocessMode } from '../shared/types'
 import { markModelCached } from '../storage/model-cache';
 import { loadSettings } from '../storage/settings';
 
-const MENU_ID = 'snaptranslate-crop-menu';
+const MENU_ID = 'frameread-crop-menu';
 const ocrEngine = new TesseractOcrEngine();
 const translationEngine = new TransformersTranslationEngine();
 
@@ -138,7 +138,7 @@ browser.runtime.onInstalled.addListener(() => {
   browser.contextMenus.removeAll().then(() => {
     browser.contextMenus.create({
       id: MENU_ID,
-      title: t('menuCropTranslate', undefined, 'SnapTranslate: Crop and translate'),
+      title: t('menuCropTranslate', undefined, 'FrameRead: Crop and translate'),
       contexts: ['page', 'image', 'selection'],
     });
   });

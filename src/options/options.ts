@@ -121,7 +121,7 @@ async function init(): Promise<void> {
     return;
   }
 
-  const titleText = t('optionsTitle', undefined, 'SnapTranslate Settings');
+  const titleText = t('optionsTitle', undefined, 'FrameRead Settings');
   document.title = titleText;
   if (pageTitle) pageTitle.textContent = titleText;
   if (themeLabel) themeLabel.textContent = t('optionsTheme', undefined, 'Theme');

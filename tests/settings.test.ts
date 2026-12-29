@@ -52,7 +52,7 @@ describe('i18n helper', () => {
 
   it('returns fallback or key when browser.i18n is unavailable', () => {
     vi.stubGlobal('browser', undefined);
-    expect(t('popupTitle', undefined, 'SnapTranslate')).toBe('SnapTranslate');
+    expect(t('popupTitle', undefined, 'FrameRead')).toBe('FrameRead');
     expect(t('missingKey')).toBe('missingKey');
   });
 

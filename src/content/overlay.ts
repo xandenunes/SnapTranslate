@@ -14,7 +14,7 @@ import { startCropSelection } from './cropper';
 
 declare global {
   interface Window {
-    __snapTranslateLoaded?: boolean;
+    __frameReadLoaded?: boolean;
   }
 }
 
@@ -34,18 +34,18 @@ function applyTheme(host: HTMLElement, theme: ThemeMode): void {
 }
 
 function initOverlay(): void {
-  if (window.__snapTranslateLoaded) {
+  if (window.__frameReadLoaded) {
     return;
   }
-  window.__snapTranslateLoaded = true;
+  window.__frameReadLoaded = true;
 
-  const existing = document.getElementById('snaptranslate-root');
+  const existing = document.getElementById('frameread-root');
   if (existing) {
     existing.remove();
   }
 
   const host = document.createElement('div');
-  host.id = 'snaptranslate-root';
+  host.id = 'frameread-root';
   host.style.position = 'fixed';
   host.style.top = '0';
   host.style.left = '0';

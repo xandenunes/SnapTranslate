@@ -21,8 +21,8 @@ async function main() {
   await rm(releaseDir, { recursive: true, force: true });
   await mkdir(releaseDir, { recursive: true });
 
-  const extZip = path.join(releaseDir, `snaptranslate-extension-v${version}.zip`);
-  const srcZip = path.join(releaseDir, `snaptranslate-source-v${version}.zip`);
+  const extZip = path.join(releaseDir, `frameread-extension-v${version}.zip`);
+  const srcZip = path.join(releaseDir, `frameread-source-v${version}.zip`);
 
   // Use tar.exe (libarchive) instead of PowerShell Compress-Archive so ZIP entries
   // use POSIX forward slashes ('/') as required by Mozilla Add-ons (AMO).

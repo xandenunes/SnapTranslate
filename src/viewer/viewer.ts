@@ -38,7 +38,7 @@ function localizeStaticUi(): void {
   const tipEl = document.getElementById('viewer-tip');
   const emptyTextEl = document.getElementById('viewer-empty-text');
 
-  const title = t('viewerTitle', undefined, 'SnapTranslate Viewer');
+  const title = t('viewerTitle', undefined, 'FrameRead Viewer');
   document.title = title;
   if (titleEl) titleEl.textContent = title;
   if (cropBtn) cropBtn.textContent = t('viewerRecrop', undefined, 'Crop area');
@@ -57,7 +57,7 @@ function localizeStaticUi(): void {
     emptyTextEl.textContent = t(
       'viewerEmpty',
       undefined,
-      'No capture loaded yet. Use SnapTranslate on a tab or open a local image.',
+      'No capture loaded yet. Use FrameRead on a tab or open a local image.',
     );
   }
 }
