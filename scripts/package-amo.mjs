@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdir, readFile, rm } from 'node:fs/promises';
+import { mkdir, readFile, readdir, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -24,16 +24,16 @@ async function main() {
   const extZip = path.join(releaseDir, `snaptranslate-extension-v${version}.zip`);
   const srcZip = path.join(releaseDir, `snaptranslate-source-v${version}.zip`);
 
-  // 2. Zip dist/ contents with manifest.json at the archive root (required by AMO)
-  execFileSync(
-    'powershell',
-    [
-      '-NoProfile',
-      '-Command',
-      `$ProgressPreference = 'SilentlyContinue'; Compress-Archive -Path '${path.join(distDir, '*')}' -DestinationPath '${extZip}' -Force`,
-    ],
-    { cwd: projectDir, stdio: 'inherit' },
-  );
+  // Use tar.exe (libarchive) instead of PowerShell Compress-Archive so ZIP entries
+  // use POSIX forward slashes ('/') as required by Mozilla Add-ons (AMO).
+  const tarBin = process.platform === 'win32' ? 'tar.exe' : 'tar';
+
+  // 2. Zip dist/ contents with manifest.json at the archive root
+  const distEntries = await readdir(distDir);
+  execFileSync(tarBin, ['-a', '-cf', extZip, ...distEntries], {
+    cwd: distDir,
+    stdio: 'inherit',
+  });
 
   // 3. Zip original source code + reproducible build instructions for AMO reviewers
   const srcItems = [
@@ -49,19 +49,12 @@ async function main() {
     'tsconfig.json',
     'README.md',
     'PRIVACY.md',
-  ]
-    .map((item) => `'${path.join(projectDir, item)}'`)
-    .join(', ');
+  ];
 
-  execFileSync(
-    'powershell',
-    [
-      '-NoProfile',
-      '-Command',
-      `$ProgressPreference = 'SilentlyContinue'; Compress-Archive -Path ${srcItems} -DestinationPath '${srcZip}' -Force`,
-    ],
-    { cwd: projectDir, stdio: 'inherit' },
-  );
+  execFileSync(tarBin, ['-a', '-cf', srcZip, ...srcItems], {
+    cwd: projectDir,
+    stdio: 'inherit',
+  });
 
   console.log(`\nRelease packages created in: ${releaseDir}`);
   console.log(`- Extension ZIP: ${extZip}`);
