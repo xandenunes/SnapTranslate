@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SnapTranslate Settings</title>
+    <link rel="stylesheet" href="../styles/tokens.css" />
+    <link rel="stylesheet" href="./options.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <div class="brand">
+          <img src="../assets/icon.svg" alt="" width="28" height="28" class="brand-icon" />
+          <h1 class="page-title" id="pageTitle">SnapTranslate Settings</h1>
+        </div>
+        <span class="saved-toast" id="savedToast" role="status" aria-live="polite" hidden>
+          Settings saved
+        </span>
+      </header>
+
+      <section class="card" aria-labelledby="appearanceHeading">
+        <h2 class="card-title" id="appearanceHeading">Appearance</h2>
+        <div class="setting-row">
+          <label class="setting-label" for="themeSelect" id="themeLabel">Theme</label>
+          <select id="themeSelect" class="setting-select"></select>
+        </div>
+        <div class="setting-row">
+          <label class="setting-label" for="preprocessSelect" id="preprocessLabel">
+            Image preprocessing
+          </label>
+          <select id="preprocessSelect" class="setting-select"></select>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="modelsTitle">
+        <div class="card-header">
+          <h2 class="card-title" id="modelsTitle">Offline models cache</h2>
+          <button type="button" id="clearAllBtn" class="btn btn-danger-outline" hidden>
+            Clear all cached records
+          </button>
+        </div>
+        <p class="empty-state" id="modelsEmpty">
+          No cached models recorded yet. Models are downloaded automatically on first use.
+        </p>
+        <ul class="models-list" id="modelsList" hidden></ul>
+      </section>
+
+      <section class="card info-card" aria-labelledby="shortcutTitle">
+        <h2 class="card-title" id="shortcutTitle">Keyboard shortcut</h2>
+        <p class="card-desc" id="shortcutDesc">
+          Default shortcut: Alt+Shift+S. You can customize it in about:addons → Manage Extension
+          Shortcuts.
+        </p>
+      </section>
+    </main>
+
+    <script type="module" src="./options.js"></script>
+  </body>
+</html>

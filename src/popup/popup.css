@@ -1,0 +1,237 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 320px;
+  background: var(--st-bg);
+  color: var(--st-text);
+  font-family: var(--st-font);
+  font-size: var(--st-font-size-ui);
+  line-height: 1.4;
+}
+
+.popup {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 16px 12px;
+}
+
+.popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.brand-icon {
+  display: block;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--st-text);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--st-bg-secondary);
+  border: 1px solid var(--st-border);
+  color: var(--st-text-muted);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  max-width: 155px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status-badge[data-ready="true"] {
+  color: var(--st-success);
+  border-color: color-mix(in srgb, var(--st-success) 35%, var(--st-border));
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--st-text-muted);
+}
+
+.status-badge[data-ready="true"] .status-dot {
+  background: var(--st-success);
+}
+
+.lang-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 8px;
+}
+
+.lang-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.field-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--st-text-muted);
+}
+
+.lang-select {
+  width: 100%;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--st-border);
+  border-radius: var(--st-radius-control);
+  background: var(--st-bg);
+  color: var(--st-text);
+  font-family: inherit;
+  font-size: var(--st-font-size-ui);
+  cursor: pointer;
+}
+
+.lang-select:hover {
+  border-color: var(--st-primary);
+}
+
+.lang-select:focus-visible {
+  outline: 2px solid var(--st-primary);
+  outline-offset: 1px;
+}
+
+.swap-btn {
+  width: 32px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--st-border);
+  border-radius: var(--st-radius-control);
+  background: var(--st-bg-secondary);
+  color: var(--st-text);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.swap-btn:hover {
+  background: var(--st-primary-soft);
+  border-color: var(--st-primary);
+  color: var(--st-primary);
+}
+
+.swap-btn:focus-visible {
+  outline: 2px solid var(--st-primary);
+  outline-offset: 1px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--st-radius-control);
+  font-family: inherit;
+  font-size: var(--st-font-size-ui);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--st-primary);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  border: 1px solid transparent;
+  background: var(--st-primary);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background: var(--st-primary-hover);
+}
+
+:root[data-theme="dark"] .btn-primary {
+  color: #202124;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn-primary {
+    color: #202124;
+  }
+}
+
+.btn-secondary {
+  border: 1px solid var(--st-border);
+  background: var(--st-bg);
+  color: var(--st-primary);
+}
+
+.btn-secondary:hover {
+  background: var(--st-primary-soft);
+  border-color: var(--st-primary);
+}
+
+.popup-footer {
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+  border-top: 1px solid var(--st-border);
+}
+
+.footer-link {
+  border: none;
+  background: transparent;
+  padding: 2px 6px;
+  border-radius: var(--st-radius-control);
+  color: var(--st-text-muted);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.footer-link:hover {
+  color: var(--st-primary);
+  background: var(--st-primary-soft);
+}
+
+.footer-link:focus-visible {
+  outline: 2px solid var(--st-primary);
+  outline-offset: 1px;
+}

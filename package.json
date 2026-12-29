@@ -1,0 +1,25 @@
+{
+  "name": "snaptranslate",
+  "version": "0.1.0",
+  "private": true,
+  "description": "100% local/offline Firefox & Zen Browser extension for cropping and translating text from images, PDFs, books, and documentation.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:prod": "node build.mjs --prod",
+    "package": "node scripts/package-amo.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.5.0",
+    "tesseract.js": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/firefox-webext-browser": "^120.0.1",
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

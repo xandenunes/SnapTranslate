@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SnapTranslate</title>
+    <link rel="stylesheet" href="../styles/tokens.css" />
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="popup-header">
+        <div class="brand">
+          <img src="../assets/icon.svg" alt="" width="22" height="22" class="brand-icon" />
+          <span class="brand-title" id="brandTitle">SnapTranslate</span>
+        </div>
+        <span class="status-badge" id="modelStatus" data-ready="false" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="modelStatusText">Downloads on first use</span>
+        </span>
+      </header>
+
+      <section class="lang-section" aria-label="Language selection">
+        <div class="lang-field">
+          <label class="field-label" for="srcLang" id="srcLangLabel">Source language</label>
+          <select id="srcLang" class="lang-select"></select>
+        </div>
+
+        <button
+          type="button"
+          id="swapBtn"
+          class="swap-btn"
+          title="Swap languages"
+          aria-label="Swap languages"
+        >
+          ⇄
+        </button>
+
+        <div class="lang-field">
+          <label class="field-label" for="dstLang" id="dstLangLabel">Target language</label>
+          <select id="dstLang" class="lang-select"></select>
+        </div>
+      </section>
+
+      <section class="actions">
+        <button type="button" id="cropBtn" class="btn btn-primary">Crop area</button>
+        <button type="button" id="fullBtn" class="btn btn-secondary">Translate full screen</button>
+      </section>
+
+      <footer class="popup-footer">
+        <button type="button" id="optionsLink" class="footer-link">
+          Settings &amp; offline models
+        </button>
+      </footer>
+    </main>
+
+    <script type="module" src="./popup.js"></script>
+  </body>
+</html>
