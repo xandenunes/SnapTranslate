@@ -128,3 +128,7 @@ npm run build:prod
 ```
 
 O conteúdo da pasta `dist/` (com `manifest.json` na raiz do `.zip`) corresponde ao pacote da extensão.
+
+## Licença
+
+Distribuído sob a licença **MIT**. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.

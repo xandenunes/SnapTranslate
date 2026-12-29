@@ -2,6 +2,7 @@
   "name": "snaptranslate",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "100% local/offline Firefox & Zen Browser extension for cropping and translating text from images, PDFs, books, and documentation.",
   "type": "module",
   "scripts": {

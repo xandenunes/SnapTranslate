@@ -49,6 +49,7 @@ async function main() {
     'tsconfig.json',
     'README.md',
     'PRIVACY.md',
+    'LICENSE',
   ];
 
   execFileSync(tarBin, ['-a', '-cf', srcZip, ...srcItems], {
